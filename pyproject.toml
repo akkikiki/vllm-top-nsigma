@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-top-nsigma"
+version = "0.1.0"
+description = "Top-nσ logits processor plugin for vLLM"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "vllm>=0.19.0",
+    "torch",
+]
+
+[project.entry-points."vllm.logits_processors"]
+top_nsigma = "vllm_top_nsigma:TopNSigmaLogitsProcessor"
+
+[tool.setuptools.packages.find]
+where = ["src"]
